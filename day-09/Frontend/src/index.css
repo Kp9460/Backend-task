@@ -15,6 +15,7 @@ html{
 }
 .notes{
   display: flex;
+  flex-wrap: wrap;
   padding-block: 1rem;
   padding-inline: 1rem;
   gap: 1rem;
@@ -31,4 +32,29 @@ h1{
 }
 p{
   color: rgb(233, 232, 232);
+}
+
+.note-create-form{
+  width: 100%;
+  padding-inline: 1rem;
+  padding-block: 1rem;
+  background-color: #181818;
+  display: flex;
+  gap: 1rem;
+}
+
+input{
+  background-color: rgb(12, 11, 11);
+  color: rgb(223, 223, 223);
+  border: none;
+  padding: 0.7rem;
+  border-radius: 0.2rem;
+}
+button{
+  padding-inline: 0.5rem;
+  border-radius: 0.3rem;
+  border: none;
+}
+button:active{
+  transform: scale(0.95);
 }
