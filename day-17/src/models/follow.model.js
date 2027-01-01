@@ -2,16 +2,25 @@ const mongoose = require("mongoose")
 
 const followSchema = new mongoose.Schema({
     follower: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "users",
-        required: [true, "follower is required"]
+        type: String,
+        required: true
     },
     followee: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "users",
-        required: [true, "Followee is required"]
+        type: String,
+        required: true
+    },
+    status: {
+        type: String,
+        default: "Pending",
+        enum: {
+            values: ["Pending", "Accepted", "Rejected"],
+            message: "status can only be pending, accepted or rejected."
+        }
     }
-})
+},   {timestamps: true}
+)
+
+followSchema.index({ follower: 1, followee: 1 }, { unique: true })
 
 const followModel = mongoose.model("follows", followSchema)
 

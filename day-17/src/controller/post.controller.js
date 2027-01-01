@@ -1,6 +1,7 @@
 const postModel = require("../models/post.model")
 const ImageKit = require("@imagekit/nodejs")
 const {toFile} = require("@imagekit/nodejs")
+const likeModel = require("../models/like.model")
 
 const imagekit = new ImageKit({
     privateKey: process.env.IMAGEKIT_PRIVATE_KEY.trim()
@@ -73,4 +74,29 @@ async function getPostDetailsController(req,res){
 }
 
 
-module.exports = {createPostController, getPostController, getPostDetailsController}
+async function likePostController(req,res){
+
+    const username = req.user.username
+    const postId = req.params.postId
+
+    const post = await postModel.findById(postId)
+
+    if(!post){
+        return res.status(404).json({
+            message: "post not found!"
+        })
+    }
+
+    const like = await likeModel.create({
+        post: postId,
+        user: username
+    })
+
+    res.status(200).json({
+        message: "post like successfully.",
+        like
+    })
+
+}
+
+module.exports = {createPostController, getPostController, getPostDetailsController, likePostController}
